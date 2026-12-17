@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>ResQ AI | Emergency Response Coordination Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div><strong>ResQ AI</strong><small>Emergency response coordination demo</small></div>
+    </div>
+    <div class="top-actions">
+      <span class="demo-pill">DEMO MODE</span>
+      <button id="resetDemo" class="button button-quiet" type="button">Reset demo data</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ROAD SAFETY · THEME 3: EMERGENCY CARE</p>
+        <h1>From incident report<br><span>to coordinated response.</span></h1>
+        <p class="hero-copy">A student-built prototype for collecting incident details, showing a transparent priority suggestion, and tracking simulated response resources.</p>
+      </div>
+      <div class="hero-note">
+        <strong>Prototype, not an emergency service</strong>
+        <p>For real emergencies, contact your local emergency number immediately. This demo does not contact responders or dispatch ambulances.</p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Dashboard summary">
+      <article class="stat-card"><span>All reports</span><strong id="statTotal">0</strong><small>Saved in this browser</small></article>
+      <article class="stat-card"><span>Needs urgent review</span><strong id="statUrgent">0</strong><small>High / Critical suggestions</small></article>
+      <article class="stat-card"><span>Response in progress</span><strong id="statProgress">0</strong><small>Demo status only</small></article>
+      <article class="stat-card"><span>Available demo units</span><strong id="statUnits">0</strong><small>Simulated resources</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-tab="overview" type="button">Overview</button>
+      <button class="tab" data-tab="report" type="button">Report an incident</button>
+      <button class="tab" data-tab="resources" type="button">Response resources</button>
+      <button class="tab" data-tab="about" type="button">How it works</button>
+    </nav>
+
+    <section id="overview" class="panel active">
+      <div class="section-heading">
+        <div><p class="eyebrow">LIVE DEMONSTRATION</p><h2>Incident overview</h2></div>
+        <button id="downloadCsv" class="button button-outline" type="button">Export reports CSV</button>
+      </div>
+      <div class="notice"><strong>How to present this:</strong> Submit a fictional report in the next tab, then return here to show the new dashboard card and status controls.</div>
+      <div id="incidentList" class="incident-list"></div>
+      <p id="emptyState" class="empty-state">No reports yet. Add a fictional demo report to get started.</p>
+    </section>
+
+    <section id="report" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">NEW INCIDENT</p><h2>Submit an incident report</h2></div></div>
+      <div class="form-layout">
+        <form id="incidentForm" class="form-card">
+          <label>Incident location <span class="required">*</span>
+            <input name="location" required maxlength="120" placeholder="e.g. Near Central Bus Stand, Coimbatore">
+          </label>
+          <div class="form-row">
+            <label>Incident type <span class="required">*</span>
+              <select name="incidentType" required>
+                <option value="">Select type</option>
+                <option>Two-wheeler crash</option>
+                <option>Car / vehicle collision</option>
+                <option>Pedestrian incident</option>
+                <option>Vehicle rollover</option>
+                <option>Other road incident</option>
+              </select>
+            </label>
+            <label>People reported affected <span class="required">*</span>
+              <select name="peopleAffected" required>
+                <option value="">Select</option>
+                <option value="1">1</option><option value="2">2</option>
+                <option value="3">3</option><option value="4">4</option>
+                <option value="5">5 or more</option><option value="unknown">Unknown</option>
+              </select>
+            </label>
+          </div>
+          <label>Reported condition <span class="required">*</span>
+            <select name="condition" required>
+              <option value="">Select reported condition</option>
+              <option value="unknown">Unknown / not assessed</option>
+              <option value="minor">No serious injury reported</option>
+              <option value="serious">Serious injury reported</option>
+              <option value="unresponsive">Person reported unresponsive</option>
+            </select>
+          </label>
+          <label>Additional details
+            <textarea name="description" rows="4" maxlength="500" placeholder="Enter only relevant incident details. Do not enter names, phone numbers or private medical information."></textarea>
+          </label>
+          <button class="button button-primary full" type="submit">Save incident report</button>
+          <p class="form-footnote">Use fictional information for judging and testing. This form does not alert emergency services.</p>
+        </form>
+        <aside class="guidance-card">
+          <div class="guidance-icon">!</div>
+          <h3>Priority suggestion</h3>
+          <p>The prototype uses transparent, predefined rules based only on the information selected above. It is not AI diagnosis, medical triage or a substitute for emergency professionals.</p>
+          <ul>
+            <li>Unknown or incomplete reports are flagged for human review.</li>
+            <li>Reported serious conditions receive an urgent review suggestion.</li>
+            <li>Always contact local emergency services in a real emergency.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resources" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">SIMULATED OPERATIONS</p><h2>Response resources</h2></div></div>
+      <div class="notice">These are fictional units for demonstration only. No ambulance is connected, available or dispatched through this website.</div>
+      <div id="resourceList" class="resource-grid"></div>
+    </section>
+
+    <section id="about" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">PROJECT EXPLANATION</p><h2>How ResQ AI works</h2></div></div>
+      <div class="about-grid">
+        <article class="about-card"><span class="step-number">01</span><h3>Collect</h3><p>A reporter enters a location, incident type, number of people affected and the condition as reported.</p></article>
+        <article class="about-card"><span class="step-number">02</span><h3>Suggest</h3><p>A simple, explainable rule set creates a priority suggestion and displays the reason. A human responder must verify it.</p></article>
+        <article class="about-card"><span class="step-number">03</span><h3>Coordinate</h3><p>The dashboard lets a demonstrator update a fictional report status and assign a simulated unit.</p></article>
+        <article class="about-card"><span class="step-number">04</span><h3>Review</h3><p>Reports can be viewed, opened in a map search, and exported as a CSV for project evaluation.</p></article>
+      </div>
+      <div class="notice warning"><strong>Limitations:</strong> No real AI model, live GPS tracking, medical assessment, automatic emergency calling, ambulance dispatch, authentication or cloud database is included in this starter prototype. Data is stored only in the current browser using local storage.</div>
+    </section>
+
+    <footer class="footer">
+      <span>ResQ AI · Student prototype</span>
+      <span>Fictional data · Simulated coordination · Not for real emergency use</span>
+    </footer>
+  </main>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-head"><h2>Incident details</h2><button id="closeDialog" class="icon-button" aria-label="Close" type="button">×</button></div>
+    <div id="dialogContent"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

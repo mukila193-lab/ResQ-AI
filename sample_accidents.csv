@@ -1,0 +1,3 @@
+id,createdAt,location,incidentType,peopleAffected,condition,description,priority,reason,status,unit
+RQ-DEMO-01,2026-12-17T09:00:00+05:30,"Near Central Bus Stand, Coimbatore","Two-wheeler crash",2,serious,"Fictional sample only",High,"A serious injury is reported; urgent professional review is suggested.",Needs review,"Not assigned"
+RQ-DEMO-02,2026-12-17T09:15:00+05:30,"Avinashi Road, Coimbatore","Pedestrian incident",1,unknown,"Fictional sample only",Review,"Condition is unknown; human verification is required.",New,"Not assigned"
